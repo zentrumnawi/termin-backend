@@ -18,10 +18,15 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from .views import AppointmentCreateView, ShiftListView
+from .views import AppointmentCreateView, AppointmentListView, ShiftListView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("shifts/", ShiftListView.as_view(), name="shift-list"),
-    path("appointments/", AppointmentCreateView.as_view(), name="appointment-create"),
+    path("api/shifts/", ShiftListView.as_view(), name="shift-list"),
+    path(
+        "api/appointments-create/",
+        AppointmentCreateView.as_view(),
+        name="appointment-create",
+    ),
+    path("api/appointments/", AppointmentListView.as_view(), name="appointment-list"),
 ]
