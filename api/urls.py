@@ -22,6 +22,8 @@ from .views import AppointmentCreateView, ShiftListView
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("shifts/", ShiftListView.as_view(), name="shift-list"),
-    path("appointments/", AppointmentCreateView.as_view(), name="appointment-create"),
+    path("api/shifts/", ShiftListView.as_view(), name="shift-list"),
+    path(
+        "api/appointments/", AppointmentCreateView.as_view(), name="appointment-create"
+    ),
 ]
