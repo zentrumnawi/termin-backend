@@ -10,6 +10,20 @@ class ShiftSerializer(serializers.ModelSerializer):
         fields = ("id", "date", "time")
 
 
+class StudentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Student
+        fields = ("id", "first_name", "last_name", "email")
+
+
+class AppointmentSerializer(serializers.ModelSerializer):
+    student = StudentSerializer(read_only=True)
+
+    class Meta:
+        model = Appointment
+        fields = ("id", "date", "time", "comment", "student", "cancelled")
+
+
 class AppointmentCreateSerializer(serializers.ModelSerializer):
     first_name = serializers.CharField(write_only=True, max_length=150)
     last_name = serializers.CharField(write_only=True, max_length=150)
